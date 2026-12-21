@@ -19,10 +19,13 @@ navigation:
     icon: ph ph-identification-card
 
 submission:
+    readOnly: true
+    autoApprove: true
     titleTemplate: '[{{ firstname }} {{ lastname }}] - Formulaire de contact'
-    notifyGroup: owners
-    notifyTemplate: tailor:submission
+    notifyEmail:
+    - alexandre@publipresse.fr
     notifyReplyTo: email
+    notifyTemplate: tailor:submission
     spamSweepDays: 30
     purgeRejectedDays: 30
 
