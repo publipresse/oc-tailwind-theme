@@ -136,6 +136,10 @@ L'utilisateur fournit **un seul lien : celui de la maquette Figma globale**. C'e
     {% put og_image = post.image.path %}
     ```
 
+## Médias
+
+Les images doivent être enregistrées dans storage/app/media, avec un sous-dossier par page.
+
 ## Contenus statiques éditables : `publipresse.tiptap`
 
 Les textes, images et vidéos statiques modifiables par le client passent par le plugin **Publipresse.Tiptap** (édition en ligne pour les non-techniques). Lire `plugins/publipresse/tiptap/README.md` pour les modes (`normal`, `simple`, `image`, `video`, `media`) et les propriétés.
