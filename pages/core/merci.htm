@@ -15,7 +15,7 @@ function onStart() {
     }
     
     $user = BackendAuth::getUser();
-    if($user && $user->hasAccess('publipresse.fronteditor.editor')) {
+    if($user && $user->hasAccess('publipresse.tiptap.editor')) {
         return;
     }
     

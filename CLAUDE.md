@@ -23,7 +23,7 @@ Tailwind 4, AlpineJS (collapse, mask, anchor), Lenis (scroll), GSAP + ScrollTrig
 | `tailwind.css` | **Compilé, ne jamais l'éditer** |
 
 - Compiler depuis le dossier du thème : `npm run css:build` (ou `css:watch`).
-- Faire le design au maximum en classes Tailwind, **sans valeurs arbitraires** (`h-[705px]`) : prendre la classe la plus proche, quitte à arrondir de quelques pixels. Une valeur récurrente absente de Tailwind devient une variable du `@theme`.
+- Privilégier les classes Tailwind, **sans valeurs arbitraires** (`h-[705px]`) : prendre la classe la plus proche, à quelques pixels près. Une valeur récurrente absente de Tailwind devient une variable du `@theme`.
 - Les éléments très réutilisés (boutons, tags, titres de section…) deviennent des composants dans `components.css`, écrits avec `@apply`. **Une seule règle par composant**, états et responsive inclus (pas de `.btn:hover` séparé) ; une variante = une classe complémentaire :
 
 ```css
@@ -40,8 +40,8 @@ Tailwind 4, AlpineJS (collapse, mask, anchor), Lenis (scroll), GSAP + ScrollTrig
 
 ## JS (`assets/js/`)
 
-- `core.js` : initialisations communes du starter. `custom.js` : **JS du projet, à écrire ici**. Déjà chargé et branché sur `page:loaded` : ne pas créer d'autre fichier.
-- Une fonctionnalité = **une fonction courte au nom explicite** (`initStickyHeader()`), appelée depuis `initCustom()` et rangée dans l'ordre des appels. Pas de code en vrac dans `initCustom()`.
+- **Écrire le JS du projet dans `custom.js`**, déjà chargé et branché sur `page:loaded` : ne pas créer d'autre fichier. `core.js` est réservé aux initialisations du starter.
+- Une fonctionnalité = **une fonction courte au nom explicite** (`initStickyHeader()`), rangée dans l'ordre des appels. `initCustom()` ne contient que ces appels.
 - Exception : le JS propre à un partial reste dans ce partial.
 
 ## Partials (`partials/`)
@@ -90,79 +90,18 @@ Pour les blocs du projet :
 
 L'utilisateur fournit **un seul lien, celui de la maquette globale** : parcourir le fichier via le MCP, ne pas demander un lien par page ou section.
 
-1. **Vérifier l'accès** (`whoami`, `get_metadata`). En cas d'échec, **s'arrêter et prévenir l'utilisateur**.
+1. **Vérifier l'accès** (`whoami`, `get_metadata`) ; en cas d'échec, **s'arrêter et prévenir l'utilisateur**.
 2. **Analyser toute la maquette** : lister les pages, repérer les blocs identiques ou similaires.
 3. **Définir le design system** dans le `@theme` : couleurs, typos, tailles, espacements, radius, ombres, container, breakpoints. Partir des variables Figma (`get_variable_defs`) si elles existent.
 4. **Créer les partials** des blocs récurrents, puis les composants CSS.
 5. **Intégrer section par section**, jamais une page entière d'un coup : récupérer le nœud (`get_design_context` + `get_screenshot`), intégrer, comparer au screenshot.
 6. Créer les blueprints Tailor et brancher les contenus éditables.
 
-## Mise en ligne
+## Procédures
 
-Adapter `Mon site`, `www.monsite.fr` et `montheme` au projet.
+Quand l'utilisateur le demande, lire le fichier en entier et le suivre étape par étape :
 
-### 1. `.env`
+- **Installer October** pour un projet : [INSTALL.md](INSTALL.md)
+- **Préparer la mise en ligne** : [LAUNCH.md](LAUNCH.md)
 
-Modifier uniquement ces clés :
-
-```dotenv
-APP_NAME="Mon site"
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://www.monsite.fr
-ACTIVE_THEME=montheme
-
-CMS_ROUTE_CACHE=true
-CMS_ASSET_CACHE=true
-CMS_ASSET_MINIFY=false
-CMS_TWIG_CACHE=true
-CMS_SAFE_MODE=true
-CMS_SECURITY_POLICY_V1=true
-```
-
-### 2. `robots.txt`
-
-À créer à la racine du projet (à côté de `index.php`) :
-
-```txt
-# Bloquer les scrapers très agressifs et outils SEO inutiles
-User-agent: Bytespider
-Disallow: /
-
-User-agent: PetalBot
-Disallow: /
-
-User-agent: BLEXBot
-Disallow: /
-
-User-agent: *
-# Autoriser toutes les ressources publiques
-Allow: /
-# Bloquer les pages utilitaires
-Disallow: /app/
-Disallow: /bootstrap/
-Disallow: /config/
-Disallow: /backend
-Disallow: /tests/
-Disallow: /vendor/
-
-# Lien vers le plan du site
-Sitemap: https://www.monsite.fr/sitemap.xml
-```
-
-### 3. `.htaccess`
-
-- Décommenter la redirection de `/index.php/path` : `RewriteRule ^index\.php/(.*)$ /$1 [L,R=301]`
-- Dans « Allowed folders », ajouter avant la `RewriteRule` : `RewriteCond %{REQUEST_FILENAME} !/robots.txt`
-
-### 4. SEO
-
-- [ ] **Sitemap** : remplir Tailor `Seo\Sitemap` (pages publiques et contenus dynamiques), puis contrôler `/sitemap.xml`
-- [ ] **Favicon et image OG** (1200 × 630 px) : renseignés dans Tailor `Seo\Config`, sinon les récupérer dans le Figma
-- [ ] **Metas title et description** : rédigées et vérifiées sur toutes les pages, fixes et dynamiques (voir « Contenus »)
-- [ ] **Audit SE Ranking**, note **> 90** : structure des titres, metas, `alt` des images, etc.
-
-### 5. Tests
-
-- [ ] Captcha et formulaires de contact fonctionnels
-- [ ] Lighthouse **> 90 sur PC**, **> 80 sur mobile**
+Le dépôt du starter est **public** : ne jamais écrire dans ces fichiers d'identifiant, d'email, d'adresse de serveur ou d'URL de backoffice.
