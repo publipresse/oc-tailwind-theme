@@ -40,9 +40,9 @@ Tailwind 4, AlpineJS (collapse, mask, anchor), Lenis (scroll), GSAP + ScrollTrig
 
 ## JS (`assets/js/`)
 
-- `core.js` : initialisations communes du starter. `custom.js` : **JS du projet, à écrire ici**. Il est déjà chargé et branché sur `page:loaded` : ne pas créer d'autre fichier JS.
+- `core.js` : initialisations communes du starter. `custom.js` : **JS du projet, à écrire ici**. Déjà chargé et branché sur `page:loaded` : ne pas créer d'autre fichier.
 - Une fonctionnalité = **une fonction courte au nom explicite** (`initStickyHeader()`), appelée depuis `initCustom()` et rangée dans l'ordre des appels. Pas de code en vrac dans `initCustom()`.
-- Seule exception : le JS propre à un partial reste dans ce partial (voir « Partials »).
+- Exception : le JS propre à un partial reste dans ce partial.
 
 ## Partials (`partials/`)
 
@@ -53,7 +53,7 @@ Tailwind 4, AlpineJS (collapse, mask, anchor), Lenis (scroll), GSAP + ScrollTrig
 
 Pour les blocs du projet :
 
-- Un bloc qui revient, même avec de petites variantes = **un partial** avec des `props`. Pas de copier-coller de HTML entre pages.
+- Un bloc qui revient, même avec de petites variantes = **un partial** avec des `props`, jamais de HTML copié entre pages.
 - Injecter du HTML (boutons, médias…) via des placeholders. `body` est obligatoire dans l'appel dès qu'il contient un `{% put %}` :
 
     ```twig
@@ -78,7 +78,7 @@ Pour les blocs du projet :
     - `file` = `page/section/element`, enregistré dans `content/{site}/{file}.htm`. Contenu commun à plusieurs pages : `global/` (ex. `global/footer/…`).
     - Les classes de mise en forme restent dans l'appel, pas dans le contenu.
 - **Images** : dans `storage/app/media`, un sous-dossier par page.
-- **Metas** : dans les settings des pages statiques (`title`, `meta_title`, `meta_description`…) ; pour les contenus Tailor, via placeholders :
+- **Metas** : title et description sur **toutes** les pages. Le préfixe et le suffixe de `Seo\Config` s'ajoutent automatiquement au title : ne pas les répéter. Pages fixes : settings de la page (`meta_title`, `meta_description`…). Contenus Tailor : placeholders :
 
     ```twig
     {% put meta_title = post.title %}
@@ -90,7 +90,7 @@ Pour les blocs du projet :
 
 L'utilisateur fournit **un seul lien, celui de la maquette globale** : parcourir le fichier via le MCP, ne pas demander un lien par page ou section.
 
-1. **Vérifier l'accès** (`whoami`, puis `get_metadata`). En cas d'échec, **s'arrêter et prévenir l'utilisateur**.
+1. **Vérifier l'accès** (`whoami`, `get_metadata`). En cas d'échec, **s'arrêter et prévenir l'utilisateur**.
 2. **Analyser toute la maquette** : lister les pages, repérer les blocs identiques ou similaires.
 3. **Définir le design system** dans le `@theme` : couleurs, typos, tailles, espacements, radius, ombres, container, breakpoints. Partir des variables Figma (`get_variable_defs`) si elles existent.
 4. **Créer les partials** des blocs récurrents, puis les composants CSS.
@@ -99,11 +99,11 @@ L'utilisateur fournit **un seul lien, celui de la maquette globale** : parcourir
 
 ## Mise en ligne
 
-Remplacer `Mon site`, `www.monsite.fr` et `montheme` par les valeurs du projet.
+Adapter `Mon site`, `www.monsite.fr` et `montheme` au projet.
 
 ### 1. `.env`
 
-Modifier ces clés, sans toucher aux autres :
+Modifier uniquement ces clés :
 
 ```dotenv
 APP_NAME="Mon site"
@@ -122,7 +122,7 @@ CMS_SECURITY_POLICY_V1=true
 
 ### 2. `robots.txt`
 
-Créer le fichier à la racine du projet (à côté de `index.php`) :
+À créer à la racine du projet (à côté de `index.php`) :
 
 ```txt
 # Bloquer les scrapers très agressifs et outils SEO inutiles
@@ -155,8 +155,14 @@ Sitemap: https://www.monsite.fr/sitemap.xml
 - Décommenter la redirection de `/index.php/path` : `RewriteRule ^index\.php/(.*)$ /$1 [L,R=301]`
 - Dans « Allowed folders », ajouter avant la `RewriteRule` : `RewriteCond %{REQUEST_FILENAME} !/robots.txt`
 
-### 4. Vérifications
+### 4. SEO
 
-- [ ] Captcha et formulaires de contact fonctionnels dans October
-- [ ] Lighthouse : **> 90 sur PC**, **> 80 sur mobile**
-- [ ] Prêt pour un audit SE Ranking, **note > 90** : structure des titres, metas title et description, `alt` des images, etc.
+- [ ] **Sitemap** : remplir Tailor `Seo\Sitemap` (pages publiques et contenus dynamiques), puis contrôler `/sitemap.xml`
+- [ ] **Favicon et image OG** (1200 × 630 px) : renseignés dans Tailor `Seo\Config`, sinon les récupérer dans le Figma
+- [ ] **Metas title et description** : rédigées et vérifiées sur toutes les pages, fixes et dynamiques (voir « Contenus »)
+- [ ] **Audit SE Ranking**, note **> 90** : structure des titres, metas, `alt` des images, etc.
+
+### 5. Tests
+
+- [ ] Captcha et formulaires de contact fonctionnels
+- [ ] Lighthouse **> 90 sur PC**, **> 80 sur mobile**
